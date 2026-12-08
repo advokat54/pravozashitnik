@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Адвокатская палата Тверского федерального округа</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--bg:#f4f1ea;--cd:#fff;--tx:#1d2330;--mu:#6a7080;--bd:#ddd8cb;--ac:#1f3a68;--ac2:#3b5ea0;--ax:#fff;--ok:#1d7a46;--er:#b3261e;--sh:0 1px 3px rgba(20,25,40,.09);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#14171f;--cd:#1d222d;--tx:#e8eaf0;--mu:#9aa1b2;--bd:#323a4b;--ac:#6f95e0;--ac2:#9db8f0;--ax:#0d1220;--ok:#5fcf8f;--er:#ff8a80;--sh:none}}
+:root[data-theme="dark"]{--bg:#14171f;--cd:#1d222d;--tx:#e8eaf0;--mu:#9aa1b2;--bd:#323a4b;--ac:#6f95e0;--ac2:#9db8f0;--ax:#0d1220;--ok:#5fcf8f;--er:#ff8a80;--sh:none}
+:root[data-theme="wine"]{--bg:#f6eeee;--cd:#fffafa;--tx:#2a1a1d;--mu:#7a6468;--bd:#e6d3d5;--ac:#7b1e2b;--ac2:#b0384a;--ax:#fff}
+:root[data-theme="emerald"]{--bg:#0e1a16;--cd:#15251f;--tx:#e4f1ea;--mu:#8fb0a2;--bd:#27403a;--ac:#2f9e72;--ac2:#56c596;--ax:#06150f;--ok:#6be3a4;--er:#ff8a80;--sh:none}
+:root[data-theme="gold"]{--bg:#141517;--cd:#1e2024;--tx:#ece8dc;--mu:#a59f8e;--bd:#383a40;--ac:#c9a227;--ac2:#e6c75a;--ax:#14120a;--ok:#7bd88f;--er:#ff8a80;--sh:none}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:780px;margin:0 auto;padding:14px}
+.hd{background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--ax);border-radius:16px;padding:16px 18px;margin-bottom:14px;box-shadow:var(--sh)}
+.hd .row{flex-wrap:nowrap;align-items:flex-start;justify-content:space-between}
+h1{font:700 20px/1.25 Georgia,"Times New Roman",serif;margin:0 0 4px;letter-spacing:.2px}
+.sub{font-size:13px;opacity:.9;word-break:break-word}
+.hd select{width:auto;flex:none;padding:6px 8px;font-size:13px;background:rgba(255,255,255,.18);color:var(--ax);border-color:rgba(255,255,255,.4)}
+.hd option{color:#111}
+.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}.tabs button{white-space:nowrap;border-radius:99px}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;cursor:pointer;box-shadow:var(--sh);transition:filter .15s}
+button:hover{filter:brightness(.96)}
+button.on,button.pr{background:var(--ac);color:var(--ax);border-color:var(--ac);font-weight:600}
+button.sm{padding:5px 11px;font-size:13px}button:disabled{opacity:.5}
+.cd{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:var(--sh)}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac2);outline-offset:0}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bd{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--ac);color:var(--ax)}
+.mu{color:var(--mu);font-size:13px}.ok{color:var(--ok)}.er{color:var(--er)}
+.pw{white-space:pre-wrap;word-break:break-word}
+.th{width:100%;max-height:240px;object-fit:cover;border-radius:10px;margin-top:8px;border:1px solid var(--bd)}
+summary{cursor:pointer;font-weight:600}a{color:var(--ac)}.hv{cursor:pointer}.hv:hover{border-color:var(--ac)}
+.av{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--ac);flex:none}.av.lg{width:96px;height:96px}
+@keyframes bl{50%{background:#d62828;color:#fff;border-color:#d62828}}.tabs button.bl{animation:bl 1s infinite}
+[hidden]{display:none!important}
+</style></head><body><div class="w">
+<div class="hd"><div class="row"><div><h1>⚖️ Адвокатская палата Тверского федерального округа</h1><div class="sub" id="who">Внутренний портал</div></div>
+<select id="th" aria-label="Тема"><option value="">Тема: авто</option><option value="light">Светлая</option><option value="dark">Тёмная</option><option value="wine">Бордо</option><option value="emerald">Изумруд</option><option value="gold">Графит и золото</option></select></div></div>
+<div id="msg" class="cd er" hidden></div>
+
+<div id="rg" class="cd" hidden><div class="row" id="am"><button class="sm on" data-m="in">Вход</button><button class="sm" data-m="up">Регистрация</button></div>
+<div id="up" hidden><label>ФИО</label><input id="rn" autocomplete="off">
+<label>Игровой статический ID</label><input id="rs2" inputmode="numeric" autocomplete="off">
+<label>Пароль</label><input id="rp" type="password" autocomplete="new-password">
+<label>Повторите пароль</label><input id="rp2" type="password" autocomplete="new-password">
+<label>Discord</label><input id="rd" autocomplete="off">
+<label>Код приглашения (если нужен)</label><input id="rc" autocomplete="off"></div>
+<div id="in"><label>Статический ID</label><input id="li" inputmode="numeric" autocomplete="username"><label>Пароль</label><input id="lp" type="password" autocomplete="current-password"></div>
+<div class="row" style="margin-top:14px"><button id="rb" class="pr">Войти</button><span id="rs" class="mu"></span></div></div>
+
+<div id="app" hidden><div class="tabs" id="tabs"></div>
+
+<section id="s-send" hidden><div class="cd">
+<div id="who2" class="mu"></div>
+<label>Тип</label><select id="typ"><option>ИК-7</option><option>Вызов в КПС/КПЗ</option></select>
+<label>Результат</label><textarea id="res" placeholder="Чем закончилось: освобождён, срок снижен, отказ…"></textarea>
+<label>Фото (скриншот)</label><input id="ph" type="file" accept="image/*">
+<div class="row" style="margin-top:14px"><button id="go" class="pr">Записать в аудит</button><span id="st" class="mu"></span></div></div>
+<div class="cd row"><select id="rt" style="flex:1"><option value="">Все типы</option><option>ИК-7</option><option>Вызов в КПС/КПЗ</option></select><input id="rq" placeholder="Поиск по сотруднику или ID" style="flex:2"></div><div id="rl"></div></section>
+
+<section id="s-audit" hidden>
+<div class="cd row"><select id="ft" style="flex:1"><option value="">Все типы</option><option>ИК-7</option><option>Вызов в КПС/КПЗ</option><option>Кадровое</option><option>Обращение</option></select>
+<input id="fs" placeholder="Поиск по сотруднику или ID" style="flex:2"></div>
+<div id="cnt" class="mu" style="margin:0 2px 8px"></div><div id="al"></div></section>
+
+<section id="s-dir" hidden><div id="hr" class="cd" hidden><b>Принять в палату по статическому ID</b><div class="row" style="margin-top:8px"><input id="hid" inputmode="numeric" placeholder="Статический ID" style="flex:1"><button id="hb" class="pr">Принять стажёром</button></div><span id="hs" class="mu"></span></div>
+<div class="cd"><input id="dq" placeholder="Поиск: ID, имя или Discord" autocomplete="off"></div>
+<div id="dl"></div><div id="dd"></div></section>
+
+<section id="s-prof" hidden><div class="cd"><b>Мой профиль</b>
+<div class="row" style="margin-top:10px"><img id="pav" class="av lg" alt="Аватар" hidden><div><input id="pf" type="file" accept="image/*"><div class="mu">Аватар: картинка до 5 МБ</div></div></div>
+<label>Опыт в адвокатуре (выставляет старший состав)</label><div id="pex" class="pw mu">—</div>
+<label>Краткая сводка о себе</label><textarea id="pbi"></textarea>
+<div class="row" style="margin-top:14px"><button id="pb" class="pr">Сохранить профиль</button><span id="ps" class="mu"></span></div></div></section>
+
+<section id="s-cases" hidden><div id="cf" class="cd" hidden>
+<label>Тип дела</label><select id="ct"><option>Административное</option><option>Уголовное</option></select>
+<label>Закреплено за сотрудником</label><select id="cas"></select>
+<label>Кратко о чём дело</label><textarea id="cdsc"></textarea>
+<label>Ссылка</label><input id="cl" placeholder="https://…">
+<div class="row" style="margin-top:12px"><button id="cb" class="pr">Добавить дело</button><span id="cs" class="mu"></span></div></div><div id="cll"></div></section>
+
+<section id="s-duty" hidden><div class="cd"><b>График дежурств</b><div id="dt" class="pw" style="margin-top:8px"></div></div>
+<div id="de" class="cd" hidden><label>Редактировать график</label><textarea id="dx" style="min-height:140px"></textarea>
+<div class="row" style="margin-top:12px"><button id="dsv" class="pr">Сохранить график</button><span id="dss" class="mu"></span></div></div></section>
+
+<section id="s-ap" hidden><div class="cd"><b>Новое обращение</b>
+<label>Текст обращения</label><textarea id="apx"></textarea>
+<label>Файл (по желанию)</label><input id="apf" type="file">
+<div class="row" style="margin-top:12px"><button id="apb" class="pr">Зарегистрировать обращение</button><span id="aps" class="mu"></span></div></div><div id="apq"></div></section>
+
+<section id="s-memo" hidden>
+<div id="me" class="cd" hidden><label>Заголовок памятки</label><input id="mt"><label>Текст</label><textarea id="mx" style="min-height:150px"></textarea>
+<label>Файлы (картинки, документы)</label><input id="mf" type="file" multiple>
+<div class="row" style="margin-top:12px"><button id="ms" class="pr">Сохранить памятку</button><button id="mc" class="sm" hidden>Отмена</button><span id="mst" class="mu"></span></div></div>
+<div id="ml"></div></section>
+</div></div>
+<script src="https://jsdelivr.net"></script>
+<script src="config.js"></script>
+<script src="shim.js"></script>
+<script src="app.js"></script></body></html>
+
