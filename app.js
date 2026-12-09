@@ -21,10 +21,10 @@ $('#th').onchange=()=>{const v=$('#th').value;if(v)document.documentElement.data
 let idle;function bump(){clearTimeout(idle);if(uid)idle=setTimeout(()=>{logout();showMsg('Выход из-за бездействия. Войдите снова.')},30*60000)}
 ['click','keydown','touchstart'].forEach(e=>addEventListener(e,bump));
 async function init(){
- const t=setTimeout(()=>showMsg('Не удалось подключиться к хранилищу. Откройте страницу в claude.ai под своим аккаунтом.'),10000);
+ const t=setTimeout(()=>showMsg('Нет ответа от Supabase за 10 секунд. Проверьте интернет и значения в config.js.'),10000);
  try{db=await window.claude?.use('db');user=await window.claude?.use('user');assets=await window.claude?.use('assets')}catch(e){}
  clearTimeout(t);
- if(!db||!user){showMsg('Хранилище недоступно: войдите в claude.ai и убедитесь, что у вас есть доступ к странице.');return}
+ if(!db||!user){showMsg(window.__sbErr||'Не удалось подключиться к Supabase. Откройте консоль браузера (F12) и проверьте config.js.');return}
  showMsg('');
  try{isOwner=(await user.isOwner())??false;cuid=await user.id()}catch(e){}
  uid=await user.sid();if(!uid){showMsg('');$('#rg').hidden=false;return}bump();
@@ -40,6 +40,7 @@ async function init(){
  db.collection('memos').orderBy('ts','asc').onSnapshot(s=>{memos=s.docs.map(d=>({id:d.id,...d.data()}));drawMemos()},e=>showMsg('Ошибка чтения памяток'));
 }
 function gate(){
+ me=uid?(profiles[uid]||null):null;
  $('#rg').hidden=!!me;$('#app').hidden=!me;if(!me)return;
  if(isOwner&&!gate.bf&&!(staff[uid]&&staff[uid].role===7&&staff[uid].status==='active')){gate.bf=1;db.collection('staff').doc(uid).set({role:7,status:'active',hiredTs:Date.now(),log:[{ts:Date.now(),by:me.name,text:'Владелец'}]}).catch(()=>{})}
  const r=myR();$('#who').textContent=me.name+' · ID '+me.sid+' · '+RF[r]+' · Discord: '+me.discord;

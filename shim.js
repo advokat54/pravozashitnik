@@ -1,5 +1,9 @@
 (()=>{
-const C=window.CFG,sb=supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true}});
+const C=window.CFG||{};
+const bad=!window.supabase?'Не загрузилась библиотека Supabase: проверьте интернет и отключите блокировщик рекламы для этого сайта.':(!C.url||!C.key||/ВАШ/.test(C.url+C.key))?'В config.js не заполнены адрес проекта и ключ anon public.':'';
+const dead=m=>{window.__sbErr=m;window.claude={use:async()=>null};window.sbLogin=window.sbRegister=async()=>{throw new Error(m)};window.sbLogout=()=>location.reload()};
+if(bad){dead(bad);return}
+let sb;try{sb=supabase.createClient(C.url,C.key,{auth:{persistSession:true,autoRefreshToken:true}})}catch(e){dead('Ошибка настройки Supabase: '+e.message);return}
 const em=s=>s+'@'+(C.domain||'example.com');
 const msg=e=>{const m=(e&&e.message)||'Ошибка';return /row-level security|permission denied/i.test(m)?'Недостаточно прав':m};
 const fail=e=>{throw new Error(msg(e))};
@@ -30,7 +34,7 @@ const assets={upload:async f=>{const ext=(f.name.split('.').pop()||'').toLowerCa
  const p=crypto.randomUUID().replace(/-/g,'')+'.'+ext;
  const r=await sb.storage.from('files').upload(p,f,{contentType:MIME[ext],upsert:false});if(r.error)fail(r.error);
  return{url:sb.storage.from('files').getPublicUrl(p).data.publicUrl}}};
-window.sbLogin=async(sid,pw)=>{const r=await sb.auth.signInWithPassword({email:em(sid),password:pw});if(r.error)throw new Error('Неверный ID или пароль')};
+window.sbLogin=async(sid,pw)=>{const r=await sb.auth.signInWithPassword({email:em(sid),password:pw});if(r.error)throw new Error(/invalid login|credentials/i.test(r.error.message)?'Неверный ID или пароль':/not confirmed/i.test(r.error.message)?'Почта не подтверждена: отключите Confirm email в Supabase (см. README)':r.error.message)};
 window.sbRegister=async(sid,pw,name,discord,code)=>{
  const r=await sb.auth.signUp({email:em(sid),password:pw});
  if(r.error)throw new Error(/regist|already/i.test(r.error.message)?'Такой ID уже зарегистрирован':r.error.message);
