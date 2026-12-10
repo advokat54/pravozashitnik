@@ -27,7 +27,7 @@ async function init(){
  if(!db||!user){showMsg(window.__sbErr||'Не удалось подключиться к Supabase. Откройте консоль браузера (F12) и проверьте config.js.');return}
  showMsg('');
  try{isOwner=(await user.isOwner())??false;cuid=await user.id()}catch(e){}
- uid=await user.sid();if(!uid){showMsg('');$('#rg').hidden=false;return}bump();
+ uid=await user.sid();if(!uid){showMsg(window.__sbNote||'');$('#rg').hidden=false;return}bump();
  const sub=(n,cb)=>db.collection(n).onSnapshot(cb,e=>showMsg('Ошибка чтения «'+n+'»: '+(e.message||e.code)));
  sub('profiles',s=>{profiles={};s.docs.forEach(d=>profiles[d.id]=d.data());me=profiles[uid]||null;gate()});
  sub('staff',s=>{staff={};s.docs.forEach(d=>staff[d.id]=d.data());gate()});
