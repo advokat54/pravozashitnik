@@ -34,6 +34,12 @@ const assets={upload:async f=>{const ext=(f.name.split('.').pop()||'').toLowerCa
  const p=crypto.randomUUID().replace(/-/g,'')+'.'+ext;
  const r=await sb.storage.from('files').upload(p,f,{contentType:MIME[ext],upsert:false});if(r.error)fail(r.error);
  return{url:sb.storage.from('files').getPublicUrl(p).data.publicUrl}}};
+const diag=async(s)=>{const o=[];const t=async(n,f)=>{try{o.push(n+': '+await f())}catch(e){o.push(n+': сбой '+(e.message||e))}};
+ await t('Вход в Supabase',async()=>s?'есть ('+s.user.email+')':'нет');
+ if(s)await t('Таблица accounts',async()=>{const a=await sb.from('accounts').select('sid').eq('uid',s.user.id);return a.error?'ОШИБКА '+a.error.message:'строк: '+(a.data||[]).length});
+ await t('Функция register_profile',async()=>{const p=await sb.rpc('register_profile',{p_sid:'x',p_name:'',p_discord:'',p_code:''});return p.error?p.error.message:'ответ получен'});
+ await t('Таблица docs',async()=>{const d=await sb.from('docs').select('id').limit(1);return d.error?'ОШИБКА '+d.error.message:'доступна'});
+ return o.join('\n')};
 window.sbLogin=async(sid,pw)=>{const r=await sb.auth.signInWithPassword({email:em(sid),password:pw});
  if(r.error)throw new Error(/invalid login|credentials/i.test(r.error.message)?'Неверный ID или пароль':/not confirmed/i.test(r.error.message)?'Почта не подтверждена: отключите Confirm email в Supabase (см. README)':r.error.message)};
 window.sbRegister=async(sid,pw,name,discord,code)=>{
@@ -46,14 +52,15 @@ window.sbRegister=async(sid,pw,name,discord,code)=>{
   if(a.data)throw new Error('Такой ID уже зарегистрирован. Нажмите «Вход».');
  }else if(!r.data.session)throw new Error('В Supabase включено подтверждение почты: отключите его (см. README)');
  const p=await sb.rpc('register_profile',{p_sid:sid,p_name:name,p_discord:discord,p_code:code||''});
- if(p.error)throw new Error(/could not find|schema cache/i.test(p.error.message)?'В базе не выполнен supabase.sql (нет функции register_profile). Выполните его в SQL Editor.':msg(p.error))};
+ if(p.error){const e=new Error((/could not find|schema cache/i.test(p.error.message)?'В базе не выполнен supabase.sql (нет функции register_profile). Выполните его в SQL Editor.':msg(p.error))+' [код: '+(p.error.code||'-')+']');
+  try{e.diag='Диагностика регистрации:\n'+p.error.message+'\n'+await diag((await sb.auth.getSession()).data.session)}catch(x){}throw e}};
 window.sbLogout=()=>sb.auth.signOut().finally(()=>location.reload());
 window.claude={use:async n=>{
  if(n==='db'){me=null;const s=(await sb.auth.getSession()).data.session;
   if(s){const a=await sb.from('accounts').select('sid').eq('uid',s.user.id).maybeSingle();
    if(a.data){const o=await sb.rpc('am_owner');me={sid:a.data.sid,owner:o.data===true};
     sb.channel('docs').on('postgres_changes',{event:'*',schema:'public',table:'docs'},()=>{for(const k in cache)delete cache[k];kick()}).subscribe()}
-   else{window.__sbNote='Учётная запись создана не до конца: профиль не записался. Откройте «Регистрация» и введите ФИО, тот же статик и пароль, Discord ещё раз. Если ошибка повторится, выполните supabase.sql в SQL Editor.';await sb.auth.signOut()}}
+   else{let dg='';try{dg=await diag(s)}catch(x){}window.__sbNote='Учётная запись создана не до конца: профиль не записался. Откройте «Регистрация» и введите ФИО, тот же статик и пароль, Discord ещё раз. Если ошибка повторится, выполните supabase.sql в SQL Editor.\n\nДиагностика (пришлите её разработчику):\n'+dg;await sb.auth.signOut()}}
   return dbo}
  return n==='user'?user:n==='assets'?assets:null}};
 })();

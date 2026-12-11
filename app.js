@@ -65,7 +65,7 @@ $('#rb').onclick=async()=>{const s=$('#rs');s.className='mu';s.textContent='';$(
    if(p1.length<8)throw new Error('Пароль не короче 8 символов');if(p1===id)throw new Error('Пароль не должен совпадать с ID');if(p1!==p2)throw new Error('Пароли не совпадают');
    await sbRegister(id,p1,n,d,$('#rc').value.trim())}
   location.reload()}
- catch(e){bad(s,e.message||'Ошибка')}
+ catch(e){bad(s,e.message||'Ошибка');if(e.diag)showMsg(e.diag)}
  $('#rb').disabled=false};
 $('#go').onclick=async()=>{
  const st=$('#st'),res=$('#res').value.trim(),f=$('#ph').files[0];st.className='mu';
